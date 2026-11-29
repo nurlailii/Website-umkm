@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Produk Kopi Nusa - Website UMKM</title>
     <link rel="stylesheet" href="css/style.css" />
-    <script src="js/app.js" defer></script>
+    <script type="module" src="js/catalog-api.js"></script>  
   </head>
   <body>
     <a class="skip-link" href="#konten">Lewati ke konten utama</a>
@@ -31,16 +31,18 @@
       <div class="section-heading">
         <p class="eyebrow">Katalog</p>
         <h2 id="produk-dinamis-title">Koleksi produk pilihan Kopi Nusa</h2>
-        <p id="produk-status" class="produk-status">Produk belum dimuat.</p>
+        <p id="catalog-status" class="catalog-status" aria-live="polite">Produk belum dimuat.</p>
+        <p id="produk-ringkasan">Menunggu data produk.</p>
+        <p id="produk-unggulan">Produk unggulan akan muncul setelah data dimuat.</p>
       </div>
       
       <div class="filter-bar" aria-label="Filter kategori produk">
         <button type="button" class="filter-button is-active" data-filter="Semua">Semua</button>
         <button type="button" class="filter-button" data-filter="Kopi">Kopi</button>
         <button type="button" class="filter-button" data-filter="Bundling">Bundling</button>
-        <button type="button" class="filter-button" data-filter="Aksesori">Aksesori</button>
+        <button type="button" class="filter-button" data-filter="Makanan">Makanan</button>
       </div>
-      <div id="produk-grid" class="product-grid" aria-live="polite"></div>
+      <div id="produk-dinamis" class="js-product-grid"></div>
     </section>
 
     <section aria-labelledby="kategori-title">
@@ -141,7 +143,7 @@
 
     <section aria-labelledby="harga-title">
   <h2 id="harga-title">Daftar Harga</h2>
-  <div class="table-scroll" role="region" aria-labelledby="daftar-harga-caption" tabindex="0">
+  <div class="table-scroll" role="region" aria-labelledby="caption-seduh" tabindex="0">
   <table>
     <caption id="caption-seduh">Daftar harga produk seduh rumahan/harian</caption>
     <thead>
@@ -181,7 +183,7 @@
       </table>
     </div>
 
-    <div class="table-scroll" role="region" aria-labelledby="daftar-harga-caption" tabindex="0">
+    <div class="table-scroll" role="region" aria-labelledby="caption-minum" tabindex="0">
       <table>
         <caption id="caption-minum">Daftar harga produk minum di tempat</caption>
         <thead>

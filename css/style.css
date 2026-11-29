@@ -274,6 +274,7 @@ ul {
   display: flex;
   flex-direction: column;
   gap: var(--space-2, 0.5rem);
+  padding: var(--space-4, 1rem);
 }
 .product-badge {
   position: absolute;
@@ -310,7 +311,7 @@ ul {
 
 .js-product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
   gap: var(--space-4);
 }
 
@@ -405,4 +406,51 @@ ul {
 
 .form-feedback.success {
   color: #166534;
+}
+
+.panel label {
+  margin-right: var(--space-3);
+}
+
+#simpan-preferensi {
+  display: block;               
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-2);
+}
+
+#produk-dinamis .product-card {
+  position: relative;
+}
+
+#produk-dinamis .product-badge {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+}
+
+#produk-dinamis .stock-badge {
+  align-self: flex-start;
+}
+
+.product-card button {
+  margin-top: var(--space-2, 0.75rem);
+}
+
+.catalog-status {
+  margin-block: var(--space-3);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+}
+
+.catalog-status.success {
+  background-color: #eaf7ef;
+  color: #156b38;
+}
+
+.catalog-status.empty {
+  background-color: #f3c3c3;
+  color: #b91c1c;
+  border-left: none;
+  box-shadow: none;
 }

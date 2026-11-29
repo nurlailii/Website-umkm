@@ -1,0 +1,39 @@
+[
+  {
+    "id": "mocha",
+    "name": "Mocha",
+    "category": "Kopi",
+    "price": 22000,
+    "stock": 0,
+    "featured": false,
+    "description": "Perpaduan espresso, susu, dan coklat dengan rasa manis yang lembut"
+  },
+  {
+    "id": "americano",
+    "name": "Americano",
+    "category": "Kopi",
+    "price": 15000,
+    "stock": 10,
+    "featured": false,
+    "description": "Espresso dengan air panas, rasa kopi pekat dan ringan"
+  },
+  {
+    "id": "coffe-latte",
+    "name": "Coffe Latte",
+    "category": "Kopi",
+    "price": 20000,
+    "stock": 12,
+    "featured": true,
+    "description": "Perpaduan espresso dan susu yang lembut dengan rasa creamy"
+  },
+  {
+    "id": "paket-seduh",
+    "name": "Paket Seduh",
+    "category": "Bundling",
+    "price": 82000,
+    "stock": 3,
+    "featured": false,
+    "description": "Paket bundling seduh rumahan/harian lebih hemat"
+  }
+]
+

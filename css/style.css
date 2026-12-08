@@ -38,6 +38,7 @@ body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 1rem;
   line-height: 1.6;
+  overflow-x: clip;
 }
 
 .page {
@@ -289,7 +290,7 @@ ul.nilai-list li {
 
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4, 1rem);
 }
 
@@ -338,9 +339,31 @@ ul.nilai-list li {
   .product-grid:not(.row) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.page,
+.hero > *,
+.product-grid > *,
+.gallery-grid > *,
+.js-product-grid > *,
+.card-actions > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 47.99rem) {
+  .hero {
+    padding: var(--space-4);
+  }
+}
+
 .js-product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
   gap: var(--space-4);
 }
 
@@ -408,6 +431,34 @@ ul.nilai-list li {
   color: #ffffff;
 }
 
+.catalog-tools {
+  margin-block: 0 1.5rem;
+}
+.tool-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-width: 28rem;
+}
+.tool-field label {
+  font-weight: 700;
+}
+.tool-field input {
+  border: 1px solid var(--color-border, #cbd5e1);
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  font: inherit;
+  background: #ffffff;
+}
+.tool-field input:focus-visible {
+  border-color: var(--color-primary, #6f3b1f);
+  outline: 3px solid rgb(37 99 235 / 20%);
+  outline-offset: 2px;
+}
+[hidden] {
+  display: none !important;
+}
+
 .empty-state {
   grid-column: 1 / -1;
   border: 1px dashed #94a3b8;
@@ -460,6 +511,10 @@ ul.nilai-list li {
 
 #produk-dinamis .stock-badge {
   align-self: flex-start;
+}
+
+#produk-dinamis .product-card a.btn {
+  margin-top: var(--space-3, 1rem);
 }
 
 .product-card button {

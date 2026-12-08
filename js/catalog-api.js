@@ -8,6 +8,8 @@ const tombolFilter = document.querySelectorAll("[data-filter]");
 
 let products = [];
 let activeCategory = "Semua";
+const inputCari = document.querySelector("#cari-produk");
+let searchKeyword = "";
 
 function formatRupiah(nilai) {
   return new Intl.NumberFormat("id-ID", {
@@ -31,8 +33,9 @@ function createEmptyState(kategori) {
   box.className = "empty-state";
   const infoKategori =
     kategori && kategori !== "Semua" ? ` pada kategori ${kategori}` : "";
-  box.textContent = `Belum ada produk${infoKategori}.`;
-  return box;
+  const kata = searchKeyword.trim();
+  const infoCari = kata ? ` dengan kata kunci "${kata}"` : "";
+  box.textContent = `Belum ada produk${infoKategori}${infoCari}.`;  return box;
 }
 
 function getStockStatus(stok) {
@@ -91,7 +94,12 @@ function createProductCard(product) {
     }
   });
 
-  card.append(title, category, description, price, stock, hideButton);
+  const askLink = document.createElement("a");
+  askLink.className = "btn btn-primary";
+  askLink.href = `kontak.html?produk=${encodeURIComponent(product.name)}`;
+  askLink.textContent = "Tanya produk";
+
+  card.append(title, category, description, price, stock, askLink, hideButton);
   return card;
 }
 
@@ -116,7 +124,7 @@ function renderProducts(items) {
       produkRingkasan.textContent = "0 produk ditemukan.";
     }
     updateFeatured([]);
-    setStatus("empty", "Request berhasil, tetapi data kosong.");
+    setStatus("empty", "Request berhasil, tetapi tidak ada produk yang cocook.");
     return;
   }
 
@@ -161,33 +169,56 @@ async function loadProducts() {
   }
 }
 
-function applyFilter(category) {
-  activeCategory = category;
-  const filtered =
-    category === "Semua"
-      ? products
-      : products.filter(
-          (item) => item.category.toLowerCase() === category.toLowerCase()
-        );
+function getVisibleProducts() {
+  let hasil = products;
 
-  renderProducts(filtered);
+  if (activeCategory !== "Semua") {
+    hasil = hasil.filter(
+      (item) => item.category.toLowerCase() === activeCategory.toLowerCase()
+    );
+  }
+
+  const kata = searchKeyword.trim().toLowerCase();
+  if (kata) {
+    hasil = hasil.filter(
+      (item) =>
+        item.name.toLowerCase().includes(kata) ||
+        item.description.toLowerCase().includes(kata)
+    );
+  }
+  return hasil;
 }
+
+function refreshCatalog() {
+  if (products.length === 0) return;
+  renderProducts(getVisibleProducts());
+}
+
+  document.querySelectorAll("#kategori-title ~ .product-list").forEach((daftar) => {
+    const adaHasil = daftar.querySelector("li:not([hidden])") !== null;
+    daftar.hidden = !adaHasil;
+    const judul = daftar.previousElementSibling;
+    if (judul && judul.tagName === "H3") judul.hidden = !adaHasil;
+  });
+
+  ["#kategori-title", "#produk-pilihan-title"].forEach((id) => {
+    const bagian = document.querySelector(id)?.closest("section");
+    if (!bagian) return;
+    bagian.hidden =
+      bagian.querySelector("li:not([hidden]), article:not([hidden])") === null;
+  });
+
 
 tombolFilter.forEach((btn) => {
   btn.addEventListener("click", () => {
     activeCategory = btn.dataset.filter || "Semua";
     tombolFilter.forEach((el) => el.classList.toggle("is-active", el === btn));
-
-    if (activeCategory === "Semua") {
-      renderProducts(products);
-      return;
-    }
-
-    const filtered = products.filter(
-      (item) => item.category.toLowerCase() === activeCategory.toLowerCase()
-    );
-    renderProducts(filtered);
+    refreshCatalog();
   });
 });
 
+inputCari?.addEventListener("input", () => {
+  searchKeyword = inputCari.value;
+  refreshCatalog();
+});
 loadProducts();

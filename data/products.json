@@ -27,12 +27,57 @@
     "description": "Perpaduan espresso dan susu yang lembut dengan rasa creamy"
   },
   {
+    "id": "gula-aren",
+    "name": "Kopi Gula Aren",
+    "category": "Kopi",
+    "price": 18000,
+    "stock": 10,
+    "featured": false,
+    "description": "Perpaduan kopi dan dan gula aren yang manis alami"
+  },
+  {
+    "id": "seduh",
+    "name": "Seduh Aren",
+    "category": "Kopi",
+    "price": 45000,
+    "stock": 7,
+    "featured": false,
+    "description": "Paket seduh rumahan/harian kopi gula aren"
+  },
+  {
+    "id": "seduh",
+    "name": "Seduh Pekat",
+    "category": "Kopi",
+    "price": 40000,
+    "stock": 6,
+    "featured": false,
+    "description": "Paket seduh rumahan/harian americano"
+  },
+  {
+    "id": "seduh",
+    "name": "Seduh Lembut",
+    "category": "Kopi",
+    "price": 45000,
+    "stock": 8,
+    "featured": false,
+    "description": "Paket seduh rumahan/harian coffe latte"
+  },
+  {
+    "id": "seduh",
+    "name": "Seduh Coklat",
+    "category": "Kopi",
+    "price": 45000,
+    "stock": 7,
+    "featured": false,
+    "description": "Paket seduh rumahan/harian mocha"
+  },
+  {
     "id": "paket-seduh",
     "name": "Paket Seduh",
     "category": "Bundling",
     "price": 82000,
     "stock": 3,
-    "featured": false,
+    "featured": true,
     "description": "Paket bundling seduh rumahan/harian lebih hemat"
   }
 ]

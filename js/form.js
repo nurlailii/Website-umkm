@@ -54,7 +54,7 @@ function tampilkanPreview() {
   preview.textContent = [
     `Nama: ${data.get("nama")}`,
     `Email: ${data.get("email")}`,
-    `Telepon: ${data.get("whatsapp")}`,
+    `WhatsApp: ${data.get("whatsapp")}`,
     `Paket: ${data.get("paket")}`,
     `Topik: ${data.get("topik")}`,
     `Pesan: ${data.get("pesan")}`,

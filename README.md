@@ -24,6 +24,7 @@ Website profil dan katalog produk statis untuk UMKM Kopi Nusa berbasis HTML, CSS
 Jalankan menggunakan Live Server atau server statis lokal, lalu buka index.html
 
 ## Live URL
+https://nurlailii.github.io/Website-umkm/
 
 ## Catatan Quality Assurance
 - Console: Tidak ada error saat halaman dimuat
